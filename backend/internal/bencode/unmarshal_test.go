@@ -113,7 +113,7 @@ func TestUnmarshal(t *testing.T) {
 		// Complex nested test
 		{
 			name: "complex nested structure",
-			data: "d4:infod5:filesld6:lengthi1024e4:pathl4:dir18:file.txteee4:name3:piee",
+			data: "d4:infod5:filesld6:lengthi1024e4:pathl4:dir18:file.txteee4:name3:pieee",
 			want: map[string]interface{}{
 				"info": map[string]interface{}{
 					"files": []interface{}{

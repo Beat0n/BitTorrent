@@ -101,11 +101,7 @@ func decodeList(reader *bufio.Reader) ([]interface{}, error) {
 
 		// If 'e', end of list
 		if b[0] == 'e' {
-			// Discard the 'e'
-			if _, err := reader.Discard(1); err != nil {
-				return nil, err
-			}
-			return list, nil
+			break
 		}
 
 		// Decode the next element
@@ -115,6 +111,12 @@ func decodeList(reader *bufio.Reader) ([]interface{}, error) {
 		}
 		list = append(list, elem)
 	}
+
+	// Discard the 'e'
+	if _, err := reader.Discard(1); err != nil {
+		return nil, err
+	}
+	return list, nil
 }
 
 // decodeDict decodes a bencoded dictionary.
@@ -135,11 +137,7 @@ func decodeDict(reader *bufio.Reader) (map[string]interface{}, error) {
 
 		// If 'e', end of dictionary
 		if b[0] == 'e' {
-			// Discard the 'e'
-			if _, err := reader.Discard(1); err != nil {
-				return nil, err
-			}
-			return dict, nil
+			break
 		}
 
 		// Decode the key (must be a string)
@@ -156,4 +154,11 @@ func decodeDict(reader *bufio.Reader) (map[string]interface{}, error) {
 
 		dict[key] = value
 	}
+
+	// Discard the 'e'
+	if _, err := reader.Discard(1); err != nil {
+		return nil, err
+	}
+	return dict, nil
 }
+
